@@ -77,7 +77,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.关闭set
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -94,7 +94,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.Int关闭set
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -131,8 +131,8 @@ val SettingsTrack: Color
     @Composable get() = LocalSettingsPalette.current.track
 val SettingsSegmentedSelected: Color
     @Composable get() = LocalSettingsPalette.current.segmentedSelected
-val SettingsSwitchOff: Color
-    @Composable get() = LocalSettingsPalette.current.switchOff
+val SettingsSwitch关闭: Color
+    @Composable get() = LocalSettingsPalette.current.switch关闭
 val SettingsDisc: Color
     @Composable get() = LocalSettingsPalette.current.disc
 val SettingsDiscGlyph: Color
@@ -170,8 +170,8 @@ fun Modifier.glassSurface(radius: Int = 22): Modifier {
                         Color.Transparent
                     )
                 ),
-                start = Offset(inset * 0.4f, 0.65f),
-                end = Offset(size.width - inset * 0.4f, 0.65f),
+                start = 关闭set(inset * 0.4f, 0.65f),
+                end = 关闭set(size.width - inset * 0.4f, 0.65f),
                 strokeWidth = 1.3f
             )
         }
@@ -341,7 +341,7 @@ fun SettingsRoot() {
                 ) {
                     Toast.makeText(
                         context,
-                        "Mohnish Island needs Accessibility or Show over apps.",
+                        "灵动岛需要无障碍权限或“显示在其他应用上层”权限。",
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -394,11 +394,11 @@ fun SettingsRoot() {
                         glowGreen.copy(alpha = if (dark) 0.145f else 0.10f),
                         Color.Transparent
                     ),
-                    center = Offset(size.width * 0.5f, -size.height * 0.08f),
+                    center = 关闭set(size.width * 0.5f, -size.height * 0.08f),
                     radius = size.width * 0.95f
                 ),
                 radius = size.width * 0.95f,
-                center = Offset(size.width * 0.5f, -size.height * 0.08f)
+                center = 关闭set(size.width * 0.5f, -size.height * 0.08f)
             )
             drawCircle(
                 brush = Brush.radialGradient(
@@ -406,11 +406,11 @@ fun SettingsRoot() {
                         glowBlue.copy(alpha = if (dark) 0.065f else 0.07f),
                         Color.Transparent
                     ),
-                    center = Offset(size.width * 0.95f, size.height * 0.55f),
+                    center = 关闭set(size.width * 0.95f, size.height * 0.55f),
                     radius = size.width * 0.8f
                 ),
                 radius = size.width * 0.8f,
-                center = Offset(size.width * 0.95f, size.height * 0.55f)
+                center = 关闭set(size.width * 0.95f, size.height * 0.55f)
             )
         }
     }
@@ -490,7 +490,7 @@ fun SettingsRoot() {
                 navigate(Page.NOTIF_APPS)
             }
             Page.NOTIF_APPS -> AppPickerPage(
-                title = "Choose apps",
+                title = "Choose 个应用",
                 selected = Prefs.notificationApps,
                 allSelected = !Prefs.notificationAppsConfigured,
                 singleSelect = false,
@@ -538,7 +538,7 @@ fun SettingsRoot() {
                 rememberCombinedBackdrop(bgBackdrop, contentBackdrop)
             ) { resetTo(it) }
         }
-        TelegramJoinPopup()
+        Telegram加入Popup()
     }
     }
     }
@@ -551,7 +551,7 @@ fun SettingsRoot() {
  * shows next launch.
  */
 @Composable
-private fun TelegramJoinPopup() {
+private fun Telegram加入Popup() {
     val context = LocalContext.current
     var show by remember { mutableStateOf(!Prefs.telegramPopupShown) }
     if (!show) return
@@ -609,7 +609,7 @@ private fun TelegramJoinPopup() {
             }
             Spacer(Modifier.height(14.dp))
             Text(
-                "Join Telegram", fontSize = 20.sp,
+                "加入 Telegram", fontSize = 20.sp,
                 fontWeight = FontWeight.Bold, color = SettingsText
             )
             Spacer(Modifier.height(6.dp))
@@ -646,7 +646,7 @@ private fun TelegramJoinPopup() {
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    "Join", color = Color.White, fontSize = 16.sp,
+                    "加入", color = Color.White, fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold
                 )
             }
@@ -827,7 +827,7 @@ fun GlassSegmented(
         androidx.compose.runtime.rememberUpdatedState(options)
     val currentSelected by
         androidx.compose.runtime.rememberUpdatedState(selected)
-    val currentOnSelect by
+    val current开启Select by
         androidx.compose.runtime.rememberUpdatedState(onSelect)
     val animated by animateFloatAsState(
         targetValue = index.toFloat(),
@@ -844,7 +844,7 @@ fun GlassSegmented(
                     val i = (change.position.x / seg).toInt()
                         .coerceIn(0, currentOptions.lastIndex)
                     if (currentOptions[i] != currentSelected) {
-                        currentOnSelect(currentOptions[i])
+                        current开启Select(currentOptions[i])
                     }
                 }
             }
@@ -941,14 +941,14 @@ fun PrimaryButton(text: String, height: Int = 56, onClick: () -> Unit) {
     }
 }
 
-/** Permission status chip: ✓ On / Fix › / Reconnect ›. */
+/** Permission status chip: ✓ 已开启 / 修复 › / 重新连接 ›. */
 @Composable
 fun StatusChip(granted: Boolean, reconnect: Boolean = false) {
     Text(
         when {
-            reconnect -> "Reconnect ›"
-            granted -> "✓ On"
-            else -> "Fix ›"
+            reconnect -> "重新连接 ›"
+            granted -> "✓ 已开启"
+            else -> "修复 ›"
         },
         color = when {
             reconnect -> SettingsAmber
@@ -1047,7 +1047,7 @@ fun SetupPage(
                 trailing = { GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp) }
             ) { onWhyAccessibility() }
             SettingsRow(
-                "Show over apps",
+                "Show over 个应用",
                 null,
                 trailing = { StatusChip(overlayGranted) }
             ) {
@@ -1100,18 +1100,18 @@ fun SetupPage(
             ) { KeepAliveGuide.openNotifications(context) }
             var callTick by remember { mutableIntStateOf(0) }
             @Suppress("UNUSED_EXPRESSION") callTick
-            val companionOn = CallControlHub.companionEnabled(context)
+            val companion开启 = CallControlHub.companionEnabled(context)
             SettingsRow(
                 "Call controls",
                 CallControlHub.setupState(context),
                 trailing = {
-                    BlueSwitch(companionOn) {
+                    BlueSwitch(companion开启) {
                         CallControlHub.setCompanionEnabled(context, it)
                         callTick++
                     }
                 }
             ) {
-                if (!companionOn) {
+                if (!companion开启) {
                     CallControlHub.setCompanionEnabled(context, true)
                     callTick++
                 }
@@ -1139,7 +1139,7 @@ fun SetupPage(
             // Persisted verified state shows at once on reopen;
             // entry readback below re-measures and corrects it
             // either way — never a false Protected (v4.2.19).
-            var protectOn by remember {
+            var protect开启 by remember {
                 mutableStateOf(Prefs.shizukuProtectedVerified)
             }
             var protectText by remember {
@@ -1158,7 +1158,7 @@ fun SetupPage(
                     Thread {
                         val r = ShizukuProtect.measure(context)
                         if (r != null) {
-                            protectOn = r.protected
+                            protect开启 = r.protected
                             protectText = r.summary()
                         }
                     }.start()
@@ -1167,7 +1167,7 @@ fun SetupPage(
             SettingsRow(
                 "Protect with Shizuku",
                 protectText,
-                trailing = { StatusChip(protectOn) }
+                trailing = { StatusChip(protect开启) }
             ) {
                 if (!ShizukuHelper.isRunning()) {
                     protectText = "Start Shizuku first"
@@ -1175,10 +1175,10 @@ fun SetupPage(
                     ShizukuHelper.requestPermission()
                     protectText = "Allow Shizuku, then tap again"
                 } else {
-                    protectText = "Applying…"
+                    protectText = "正在应用…"
                     Thread {
                         val r = ShizukuProtect.apply(context)
-                        protectOn = r?.protected == true
+                        protect开启 = r?.protected == true
                         protectText = r?.summary()
                             ?: "Shizuku did not answer · retry"
                     }.start()
@@ -1211,8 +1211,8 @@ fun SetupPage(
                 }
                 Toast.makeText(
                     context,
-                    if (opened) "Set Battery to Unrestricted"
-                    else "Settings → Apps → Mohnish Island → Battery",
+                    if (opened) "将电池用量设置为“不受限制”"
+                    else "设置 → 应用 → 灵动岛 → 电池",
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -1226,7 +1226,7 @@ fun SetupPage(
             @Suppress("UNUSED_EXPRESSION") tick
             // No API can verify these ColorOS toggles: rows open the
             // right screen and the switch is honest user confirmation,
-            // never a fake measured "On". Battery + exact alarm above
+            // never a fake measured "开启". Battery + exact alarm above
             // are the two rows Android can actually verify.
             listOf(
                 "auto_launch" to "Auto-launch",
@@ -1259,20 +1259,20 @@ fun SetupPage(
                             KeepAliveGuide.openQuickFreeze(context)
                             Toast.makeText(
                                 context,
-                                "Turn off Quick freeze / deep sleep for Mohnish Island",
+                                "关闭灵动岛的快速冻结/深度休眠",
                                 Toast.LENGTH_LONG
                             ).show()
                         }
                         "recents_lock" -> Toast.makeText(
                             context,
-                            "Recents → long-press Mohnish Island → Lock",
+                            "最近任务 → 长按灵动岛 → 锁定",
                             Toast.LENGTH_LONG
                         ).show()
                         "pause_unused" -> {
                             KeepAliveGuide.openPauseUnused(context)
                             Toast.makeText(
                                 context,
-                                "Turn off Pause app activity if unused",
+                                "关闭“未使用时暂停应用活动”",
                                 Toast.LENGTH_LONG
                             ).show()
                         }
@@ -1308,21 +1308,21 @@ fun AccessibilityWhyPage(onBack: () -> Unit) {
         PageHeader("Why Accessibility?", onBack = onBack)
         SettingsCard {
             Text(
-                "Mohnish Island uses Accessibility to show the island over " +
-                    "other apps and keep supported cards (like Clock timers) in sync.",
+                "灵动岛使用无障碍服务在其他应用上方显示灵动岛，" +
+                    "并同步支持的卡片（例如时钟计时器）。",
                 fontSize = 14.5.sp, lineHeight = 21.sp, color = SettingsText,
                 modifier = Modifier.padding(vertical = 12.dp)
             )
             Text(
-                "Accessibility can expose what is on screen. Mohnish Island " +
-                    "uses it only for the features above, all on your phone. " +
-                    "Nothing is collected or sent anywhere.",
+                "无障碍服务可能读取屏幕内容。灵动岛" +
+                    "仅在本机用于上述功能，" +
+                    "不会收集或发送任何数据。",
                 fontSize = 14.5.sp, lineHeight = 21.sp, color = SettingsMuted,
                 modifier = Modifier.padding(vertical = 8.dp)
             )
             Text(
-                "You can say no and still use features that don't need it. " +
-                    "Turn it on later in Permissions.",
+                "你可以拒绝此权限，仍可使用不需要它的功能。" +
+                    "之后可在“权限”页面开启。",
                 fontSize = 14.5.sp, lineHeight = 21.sp, color = SettingsMuted,
                 modifier = Modifier.padding(vertical = 12.dp)
             )
@@ -1346,16 +1346,16 @@ fun CommunitiesPage(onBack: () -> Unit) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(bottom = 28.dp)
     ) {
-        PageHeader("Join communities", onBack = onBack)
+        PageHeader("加入 communities", onBack = onBack)
         SettingsCard {
             SettingsRow(
-                "Telegram channel", "Updates + releases",
+                "Telegram channel", "更新与版本发布",
                 trailing = {
                     GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp)
                 }
             ) { open(TELEGRAM_URL) }
             SettingsRow(
-                "Discussion group", "Chat + bug reports",
+                "Discussion group", "交流与问题反馈",
                 trailing = {
                     GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp)
                 }
@@ -1387,13 +1387,13 @@ fun HelpPage(onBack: () -> Unit, onWhyAccessibility: () -> Unit) {
             ) { onWhyAccessibility() }
             HelpItem(
                 "Duplicate pop-ups?",
-                "Turn on Hide phone banners in Notifications. " +
+                "请在“通知”中开启“隐藏手机横幅”。" +
                     "Sound and shade stay."
             )
             HelpItem(
-                "Some notifications don't show",
-                "Silent notifications are skipped. In Android Settings, " +
-                    "set that app's notifications to Alerting."
+                "部分通知未显示",
+                "静默通知会被跳过。请在安卓系统设置中" +
+                    "将对应应用的通知设为“提醒”。"
             )
             HelpItem(
                 "Reorder live activities",
@@ -1401,22 +1401,22 @@ fun HelpPage(onBack: () -> Unit, onWhyAccessibility: () -> Unit) {
             )
             HelpItem(
                 "Bluetooth devices",
-                "Turning one off only hides its island pill. " +
+                "关闭某项只会隐藏它的灵动岛胶囊，" +
                     "It still connects normally."
             )
             HelpItem(
                 "After Force stop",
-                "Open Mohnish Island once — Android blocks everything " +
-                    "until you do. Same before first launch."
+                "请至少打开一次灵动岛——安卓会在首次启动前" +
+                    "阻止相关功能。"
             )
             HelpItem(
                 "Banners stuck off?",
-                "Turn off Hide phone banners first. If that fails, run: " +
+                "请先关闭“隐藏手机横幅”。如果仍无效，请运行：" +
                     HeadsUpBlock.RESTORE_COMMAND
             )
             HelpItem(
                 "Something broken?",
-                "Advanced → Share diagnostics, and send the file."
+                "高级设置 → 分享诊断信息，然后发送文件。"
             )
             HelpItem(
                 "Auto-update",
@@ -1519,7 +1519,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
                 val dir = MasterSwitchLogic.slideDirection(
                     initialState, targetState
                 )
-                val spec = tween<IntOffset>(
+                val spec = tween<Int关闭set>(
                     MasterSwitchLogic.BANNER_MS, easing = FastOutSlowIn
                 )
                 val fadeSpec = tween<Float>(
@@ -1569,7 +1569,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
                     )
                     Text(
                         if (missing > 0) {
-                            "$missing permissions missing"
+                            "还有 $missing 项权限未开启"
                         } else {
                             MasterSwitchLogic.bannerSubtitle(on)
                         },
@@ -1596,7 +1596,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
                 contentAlignment = Alignment.Center
             ) {
                 Canvas(Modifier.size(glowBoxDp.dp)) {
-                    val centre = Offset(size.width / 2, size.height / 2)
+                    val centre = 关闭set(size.width / 2, size.height / 2)
                     val radius = size.minDimension / 2
                     drawCircle(
                         brush = Brush.radialGradient(
@@ -1625,7 +1625,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
                             role = Role.Switch
                             contentDescription =
                                 MasterSwitchLogic.POWER_DESCRIPTION
-                            stateDescription = if (master) "On" else "Off"
+                            stateDescription = if (master) "开启" else "关闭"
                         }
                         .clickable(
                             interactionSource = masterInteraction,
@@ -1668,9 +1668,9 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
         // Clean nav rows: disc + title + chevron, live-state
         // subtitle only where it carries news.
         val notifSubtitle = when {
-            !Prefs.notificationsEnabled -> "Off"
-            !Prefs.notificationAppsConfigured -> "All apps"
-            else -> "${Prefs.notificationApps.size} apps"
+            !Prefs.notificationsEnabled -> "关闭"
+            !Prefs.notificationAppsConfigured -> "所有应用"
+            else -> "${Prefs.notificationApps.size} 个应用"
         }
         HomeNavRow(Glyph.APPS, "Live activities") {
             navigate(Page.SUPPORTED)
@@ -1683,7 +1683,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
         HomeNavRow(Glyph.MOON, "Appearance") { navigate(Page.APPEARANCE) }
         HomeNavRow(
             Glyph.LOCK, "Permissions",
-            if (missing > 0) "$missing missing" else null,
+            if (missing > 0) "缺少 $missing 项" else null,
             subtitleColor = SettingsAmber
         ) { navigate(Page.SETUP) }
         HomeNavRow(Glyph.SETTINGS, "Advanced") { navigate(Page.ADVANCED) }
@@ -1746,7 +1746,7 @@ fun AppearancePage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
     var pureBlack by remember(refresh) {
         mutableStateOf(SettingsThemeState.pureBlack)
     }
-    var lockScreen by remember(refresh) { mutableStateOf(Prefs.showOnLockScreen) }
+    var lockScreen by remember(refresh) { mutableStateOf(Prefs.show开启LockScreen) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
         PageHeader("Appearance", onBack = onBack)
@@ -1787,7 +1787,7 @@ fun AppearancePage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
             SettingsRow(
                 "Show on lock screen", null,
                 trailing = {
-                    BlueSwitch(lockScreen) { lockScreen = it; Prefs.showOnLockScreen = it }
+                    BlueSwitch(lockScreen) { lockScreen = it; Prefs.show开启LockScreen = it }
                 }
             )
             SettingsRow("Island position") { navigate(Page.CALIBRATION) }
@@ -1840,7 +1840,7 @@ fun AdvancedPage(
             SettingsRow("Test island") {
                 if (OverlayController.grantedNotBound(context)) {
                     Toast.makeText(
-                        context, "Turn Accessibility off, then on",
+                        context, "先关闭无障碍服务，再重新开启",
                         Toast.LENGTH_LONG
                     ).show()
                     try {
@@ -1871,7 +1871,7 @@ fun AdvancedPage(
                 } catch (e: Exception) { /* no browser */ }
             }
             SettingsRow(
-                "Join communities", null,
+                "加入 communities", null,
                 trailing = { GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp) }
             ) { onCommunities() }
             SettingsRow("Help") { onHelp() }
@@ -1939,7 +1939,7 @@ fun SupportedAppsPage(refresh: Int, onBack: () -> Unit, onProgressApps: () -> Un
                 }
             )
         }
-        if (Prefs.navSeenWhileOff &&
+        if (Prefs.navSeenWhile关闭 &&
             !Prefs.integrationEnabled("navigation")
         ) {
             SettingsCard {
@@ -2002,7 +2002,7 @@ fun SupportedAppsPage(refresh: Int, onBack: () -> Unit, onProgressApps: () -> Un
                         } else Prefs.integrationEnabled(key)
                         if (!rowEnabled) {
                             Toast.makeText(
-                                context, "Turn on $name first",
+                                context, "请先开启$name",
                                 Toast.LENGTH_SHORT
                             ).show()
                         } else {
@@ -2040,7 +2040,7 @@ fun SupportedAppsPage(refresh: Int, onBack: () -> Unit, onProgressApps: () -> Un
             item {
                 Spacer(Modifier.height(8.dp))
                 SettingsCard {
-                    SettingsRow("Download progress apps") { onProgressApps() }
+                    SettingsRow("Download progress 个应用") { onProgressApps() }
                 }
                 Spacer(Modifier.height(26.dp))
             }
@@ -2089,7 +2089,7 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
         SettingsCard {
             SettingsRow(
                 "Single tap",
-                if (singleEnabled) Actions.label(Prefs.singleTapAction) else "Off",
+                if (singleEnabled) Actions.label(Prefs.singleTapAction) else "关闭",
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         BlueSwitch(singleEnabled) {
@@ -2112,7 +2112,7 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
             }
             SettingsRow(
                 "Long press",
-                if (longEnabled) Actions.label(Prefs.longPressAction) else "Off",
+                if (longEnabled) Actions.label(Prefs.longPressAction) else "关闭",
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         BlueSwitch(longEnabled) {
@@ -2147,7 +2147,7 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
                 when (pattern) {
                     "two" -> "Two taps"
                     "three" -> "Three taps"
-                    else -> "One tap"
+                    else -> "开启e tap"
                 }
             ) {
                 pattern = when (pattern) {
@@ -2297,14 +2297,14 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
             }
             if (showRepair && needsGuidance) {
                 Text(
-                    "Turn on Shizuku in Permissions, or grant once via ADB. Tap to copy:",
+                    "请在“权限”中开启 Shizuku，或通过 ADB 授权一次。点击复制命令：",
                     color = SettingsMuted, fontSize = 13.sp, lineHeight = 17.sp
                 )
                 Text(
                     HeadsUpBlock.GRANT_COMMAND,
                     color = SettingsAccentText, fontSize = 12.5.sp, lineHeight = 17.sp,
                     modifier = Modifier
-                        .semantics { role = Role.Button; contentDescription = "Copy grant command" }
+                        .semantics { role = Role.Button; contentDescription = "复制授权命令" }
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
@@ -2322,8 +2322,8 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                         .padding(vertical = 6.dp)
                 )
                 Text(
-                    "Still seeing a banner? Use the app list below, or " +
-                        "Settings → Notifications → that app → turn off Banner.",
+                    "仍然看到横幅通知？请使用下方应用列表，或" +
+                        "设置 → 通知 → 对应应用 → 关闭横幅通知。",
                     color = SettingsMuted, fontSize = 13.sp, lineHeight = 17.sp,
                     modifier = Modifier.padding(bottom = 10.dp)
                 )
@@ -2332,9 +2332,9 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                 Prefs.headsUpAppliedByUs
             ) {
                 Text(
-                    "Shade and sound still work. If Mohnish Island is " +
-                        "removed while banners are hidden, they stay off " +
-                        "until restored (see Help).",
+                    "通知栏和声音仍然正常。如果灵动岛被" +
+                        "卸载，隐藏的横幅通知仍会保持关闭，" +
+                        "直到恢复设置（参阅帮助）。",
                     color = SettingsMuted, fontSize = 13.sp, lineHeight = 17.sp,
                     modifier = Modifier.padding(bottom = 10.dp)
                 )
@@ -2346,7 +2346,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
             }
             if (showRepair && hideBanners && recentPkgs.isNotEmpty()) {
                 Text(
-                    "Banner still showing? Turn off Banner for that app:",
+                    "横幅仍然显示？请关闭该应用的横幅通知：",
                     color = SettingsMuted, fontSize = 13.sp,
                     modifier = Modifier.padding(top = 6.dp, bottom = 4.dp)
                 )
@@ -2451,12 +2451,12 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                 }
             )
             SettingsRow(
-                "Choose apps", null,
+                "Choose 个应用", null,
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            if (!Prefs.notificationAppsConfigured) "All apps"
-                            else "${Prefs.notificationApps.size} chosen",
+                            if (!Prefs.notificationAppsConfigured) "所有应用"
+                            else "${Prefs.notificationApps.size} 已选择",
                             color = SettingsMuted, fontSize = 13.5.sp
                         )
                     }
@@ -2476,7 +2476,7 @@ fun CapsulePage(refresh: Int, onBack: () -> Unit, onBluetooth: () -> Unit) {
     var tick by remember { mutableIntStateOf(0) }
     @Suppress("UNUSED_EXPRESSION") tick
     var duration by remember(refresh) { mutableIntStateOf(Prefs.capsuleDurationSeconds) }
-    val allOn = CAPSULE_ROWS.all { row ->
+    val all开启 = CAPSULE_ROWS.all { row ->
         row.keys.all { Prefs.capsuleEventEnabled(it) }
     }
 
@@ -2504,9 +2504,9 @@ fun CapsulePage(refresh: Int, onBack: () -> Unit, onBluetooth: () -> Unit) {
                     // Paused media never auto-hides (locked rule):
                     // no shrink/hide timer setting exists anymore.
                     SettingsRow(
-                        "All quick alerts", null,
+                        "全部快捷提醒", null,
                         trailing = {
-                            BlueSwitch(allOn) { enabled ->
+                            BlueSwitch(all开启) { enabled ->
                                 CAPSULE_ROWS.forEach { row ->
                                     row.keys.forEach { key ->
                                         Prefs.setCapsuleEventEnabled(
@@ -2583,7 +2583,7 @@ fun CapsulePage(refresh: Int, onBack: () -> Unit, onBluetooth: () -> Unit) {
                         }
                     }
                     Spacer(Modifier.width(8.dp))
-                    // One switch writes every key in the pair, so
+                    // 开启e switch writes every key in the pair, so
                     // on- and off-events stay wired together.
                     BlueSwitch(
                         row.keys.all { Prefs.capsuleEventEnabled(it) }
@@ -2906,28 +2906,28 @@ fun BluetoothPage(refresh: Int, onBack: () -> Unit) {
     }
 }
 
-// ---------- Download progress apps ----------
+// ---------- Download progress 个应用 ----------
 @Composable
 fun ProgressAppsPage(refresh: Int, onBack: () -> Unit) {
-    var selectedOnly by remember(refresh) { mutableStateOf(Prefs.progressSelectedOnly) }
+    var selected开启ly by remember(refresh) { mutableStateOf(Prefs.progressSelected开启ly) }
     var tick by remember { mutableIntStateOf(0) }
     @Suppress("UNUSED_EXPRESSION") tick
     Column(Modifier.fillMaxSize()) {
-        PageHeader("Download progress apps", onBack = onBack)
+        PageHeader("Download progress 个应用", onBack = onBack)
         SettingsCard {
             SettingsRow(
-                "Only chosen apps", null,
-                trailing = { RadioDot(selectedOnly) }
+                "开启ly 已选择 个应用", null,
+                trailing = { RadioDot(selected开启ly) }
             ) {
-                selectedOnly = true
-                Prefs.progressSelectedOnly = true
+                selected开启ly = true
+                Prefs.progressSelected开启ly = true
             }
             SettingsRow(
-                "All apps except chosen", null,
-                trailing = { RadioDot(!selectedOnly) }
+                "所有应用 except 已选择", null,
+                trailing = { RadioDot(!selected开启ly) }
             ) {
-                selectedOnly = false
-                Prefs.progressSelectedOnly = false
+                selected开启ly = false
+                Prefs.progressSelected开启ly = false
             }
         }
         AppList(
@@ -2950,9 +2950,9 @@ data class AppEntry(val label: String, val pkg: String, val icon: android.graphi
 @Composable
 fun rememberInstalledApps(): List<AppEntry> {
     val context = LocalContext.current
-    var apps by remember { mutableStateOf<List<AppEntry>>(emptyList()) }
+    var 个应用 by remember { mutableStateOf<List<AppEntry>>(emptyList()) }
     LaunchedEffect(Unit) {
-        apps = withContext(Dispatchers.IO) {
+        个应用 = withContext(Dispatchers.IO) {
             val pm = context.packageManager
             val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
             pm.queryIntentActivities(intent, 0)
@@ -2978,7 +2978,7 @@ fun rememberInstalledApps(): List<AppEntry> {
                 .sortedBy { it.label.lowercase() }
         }
     }
-    return apps
+    return 个应用
 }
 
 @Composable
@@ -2995,7 +2995,7 @@ fun AppPickerPage(
         PageHeader(title, onBack = onBack)
         if (!singleSelect) {
             Text(
-                if (allSelected) "All apps" else "${selected.size} chosen",
+                if (allSelected) "所有应用" else "${selected.size} 已选择",
                 color = SettingsMuted, fontSize = 13.sp,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
             )
@@ -3016,23 +3016,23 @@ fun AppList(
     onToggle: (String, List<String>) -> Unit,
     onToggleAll: ((List<String>, Boolean) -> Unit)?
 ) {
-    val apps = rememberInstalledApps()
+    val 个应用 = rememberInstalledApps()
     var query by remember { mutableStateOf("") }
     var tick by remember { mutableIntStateOf(0) }
     @Suppress("UNUSED_EXPRESSION") tick
-    // Package name shown only when two installed apps share a label.
-    val duplicateLabels = remember(apps) {
-        apps.groupBy { it.label.lowercase() }
+    // Package name shown only when two installed 个应用 share a label.
+    val duplicateLabels = remember(个应用) {
+        个应用.groupBy { it.label.lowercase() }
             .filterValues { it.size > 1 }.keys
     }
-    val allPkgs = apps.map { it.pkg }
+    val allPkgs = 个应用.map { it.pkg }
     val effectiveSelected = if (allSelected) allPkgs.toSet() else selected
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(10.dp))
-        SettingsSearchField(query, "Search apps") { query = it }
+        SettingsSearchField(query, "Search 个应用") { query = it }
         Spacer(Modifier.height(10.dp))
-        if (onToggleAll != null && apps.isNotEmpty()) {
-            val allOn = allSelected || allPkgs.all { it in selected }
+        if (onToggleAll != null && 个应用.isNotEmpty()) {
+            val all开启 = allSelected || allPkgs.all { it in selected }
             Row(
                 Modifier.fillMaxWidth().heightIn(min = 56.dp)
                     .semantics { role = Role.Button }
@@ -3040,35 +3040,35 @@ fun AppList(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
                     ) {
-                        onToggleAll(allPkgs, !allOn)
+                        onToggleAll(allPkgs, !all开启)
                         tick++
                     }
                     .padding(vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    "All apps", fontWeight = FontWeight.Medium, fontSize = 16.sp,
+                    "所有应用", fontWeight = FontWeight.Medium, fontSize = 16.sp,
                     color = SettingsText, modifier = Modifier.weight(1f)
                 )
-                BlueSwitch(allOn) {
+                BlueSwitch(all开启) {
                     onToggleAll(allPkgs, it)
                     tick++
                 }
             }
             Spacer(Modifier.height(10.dp))
         }
-        if (apps.isEmpty()) {
+        if (个应用.isEmpty()) {
             Text(
-                "Loading…", color = SettingsMuted,
+                "正在加载…", color = SettingsMuted,
                 modifier = Modifier.padding(8.dp)
             )
         }
-        val filtered = apps.filter {
+        val filtered = 个应用.filter {
             query.isBlank() || it.label.contains(query, true) || it.pkg.contains(query, true)
         }
-        if (apps.isNotEmpty() && filtered.isEmpty()) {
+        if (个应用.isNotEmpty() && filtered.isEmpty()) {
             Text(
-                "No apps found", color = SettingsMuted,
+                "No 个应用 found", color = SettingsMuted,
                 modifier = Modifier.padding(8.dp)
             )
         }
