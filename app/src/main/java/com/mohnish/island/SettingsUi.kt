@@ -341,7 +341,7 @@ fun SettingsRoot() {
                 ) {
                     Toast.makeText(
                         context,
-                        "Mohnish Island needs Accessibility or Show over apps.",
+                        "灵动岛需要无障碍权限或“显示在其他应用上层”权限。",
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -478,7 +478,7 @@ fun SettingsRoot() {
                 navigate(Page.APP_PICKER)
             }
             Page.APP_PICKER -> AppPickerPage(
-                title = "Choose app",
+                title = "选择应用",
                 selected = setOf(Prefs.launchAppPackage),
                 singleSelect = true,
                 onBack = { goBack() }
@@ -490,7 +490,7 @@ fun SettingsRoot() {
                 navigate(Page.NOTIF_APPS)
             }
             Page.NOTIF_APPS -> AppPickerPage(
-                title = "Choose apps",
+                title = "选择多个应用",
                 selected = Prefs.notificationApps,
                 allSelected = !Prefs.notificationAppsConfigured,
                 singleSelect = false,
@@ -1308,21 +1308,21 @@ fun AccessibilityWhyPage(onBack: () -> Unit) {
         PageHeader("为什么需要无障碍权限？", onBack = onBack)
         SettingsCard {
             Text(
-                "Mohnish Island uses Accessibility to show the island over " +
-                    "other apps and keep supported cards (like Clock timers) in sync.",
+                "灵动岛使用无障碍权限在其他应用上层显示，" +
+                    "并同步支持的卡片（例如时钟计时器）。",
                 fontSize = 14.5.sp, lineHeight = 21.sp, color = SettingsText,
                 modifier = Modifier.padding(vertical = 12.dp)
             )
             Text(
-                "Accessibility can expose what is on screen. Mohnish Island " +
-                    "uses it only for the features above, all on your phone. " +
-                    "Nothing is collected or sent anywhere.",
+                "无障碍权限可能读取屏幕上显示的内容。灵动岛" +
+                    "仅将其用于上述功能，所有处理均在本机完成。" +
+                    "不会收集或发送任何数据。",
                 fontSize = 14.5.sp, lineHeight = 21.sp, color = SettingsMuted,
                 modifier = Modifier.padding(vertical = 8.dp)
             )
             Text(
-                "You can say no and still use features that don't need it. " +
-                    "Turn it on later in Permissions.",
+                "你可以拒绝授权，仍可使用不需要此权限的功能。" +
+                    "之后可在“权限”页面开启。",
                 fontSize = 14.5.sp, lineHeight = 21.sp, color = SettingsMuted,
                 modifier = Modifier.padding(vertical = 12.dp)
             )
@@ -1387,13 +1387,13 @@ fun HelpPage(onBack: () -> Unit, onWhyAccessibility: () -> Unit) {
             ) { onWhyAccessibility() }
             HelpItem(
                 "通知弹窗重复出现？",
-                "Turn on Hide phone banners in Notifications. " +
-                    "Sound and shade stay."
+                "请在“通知”中开启“隐藏手机横幅”。" +
+                    "声音和通知栏不受影响。"
             )
             HelpItem(
                 "部分通知没有显示",
-                "Silent notifications are skipped. In Android Settings, " +
-                    "set that app's notifications to Alerting."
+                "静默通知会被跳过。请在 Android 设置中，" +
+                    "将对应应用的通知设为“提醒”。"
             )
             HelpItem(
                 "调整实时活动顺序",
@@ -1401,13 +1401,13 @@ fun HelpPage(onBack: () -> Unit, onWhyAccessibility: () -> Unit) {
             )
             HelpItem(
                 "蓝牙设备",
-                "Turning one off only hides its island pill. " +
-                    "It still connects normally."
+                "关闭某个设备只会隐藏它的灵动岛提示，" +
+                    "设备仍可正常连接。"
             )
             HelpItem(
                 "强行停止后",
-                "Open Mohnish Island once — Android blocks everything " +
-                    "until you do. Same before first launch."
+                "请至少打开一次灵动岛，否则 Android 会阻止相关功能，" +
+                    "直到你打开应用。首次启动前也需要这样操作。"
             )
             HelpItem(
                 "横幅通知无法恢复？",
@@ -1569,7 +1569,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
                     )
                     Text(
                         if (missing > 0) {
-                            "$missing permissions missing"
+                            "还有 $missing 项权限未授权"
                         } else {
                             MasterSwitchLogic.bannerSubtitle(on)
                         },
@@ -1625,7 +1625,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
                             role = Role.Switch
                             contentDescription =
                                 MasterSwitchLogic.POWER_DESCRIPTION
-                            stateDescription = if (master) "开启" else "Off"
+                            stateDescription = if (master) "开启" else "关闭"
                         }
                         .clickable(
                             interactionSource = masterInteraction,
@@ -1668,9 +1668,9 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
         // Clean nav rows: disc + title + chevron, live-state
         // subtitle only where it carries news.
         val notifSubtitle = when {
-            !Prefs.notificationsEnabled -> "Off"
+            !Prefs.notificationsEnabled -> "关闭"
             !Prefs.notificationAppsConfigured -> "所有应用"
-            else -> "${Prefs.notificationApps.size} apps"
+            else -> "${Prefs.notificationApps.size} 个应用"
         }
         HomeNavRow(Glyph.APPS, "实时活动") {
             navigate(Page.SUPPORTED)
@@ -1683,7 +1683,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
         HomeNavRow(Glyph.MOON, "外观") { navigate(Page.APPEARANCE) }
         HomeNavRow(
             Glyph.LOCK, "权限",
-            if (missing > 0) "$missing missing" else null,
+            if (missing > 0) "缺少 $missing 项" else null,
             subtitleColor = SettingsAmber
         ) { navigate(Page.SETUP) }
         HomeNavRow(Glyph.SETTINGS, "高级设置") { navigate(Page.ADVANCED) }
@@ -1894,7 +1894,7 @@ fun DurationChips(selected: Int, onSelect: (Int) -> Unit) {
                     .padding(horizontal = 15.dp, vertical = 8.dp)
             ) {
                 Text(
-                    "${sec}s",
+                    "${sec} 秒",
                     color = if (selected == sec) Color.White else SettingsText,
                     fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp
                 )
@@ -2040,7 +2040,7 @@ fun SupportedAppsPage(refresh: Int, onBack: () -> Unit, onProgressApps: () -> Un
             item {
                 Spacer(Modifier.height(8.dp))
                 SettingsCard {
-                    SettingsRow("Download progress apps") { onProgressApps() }
+                    SettingsRow("下载进度应用") { onProgressApps() }
                 }
                 Spacer(Modifier.height(26.dp))
             }
@@ -2089,7 +2089,7 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
         SettingsCard {
             SettingsRow(
                 "单击",
-                if (singleEnabled) Actions.label(Prefs.singleTapAction) else "Off",
+                if (singleEnabled) Actions.label(Prefs.singleTapAction) else "关闭",
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         BlueSwitch(singleEnabled) {
@@ -2112,7 +2112,7 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
             }
             SettingsRow(
                 "长按",
-                if (longEnabled) Actions.label(Prefs.longPressAction) else "Off",
+                if (longEnabled) Actions.label(Prefs.longPressAction) else "关闭",
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         BlueSwitch(longEnabled) {
@@ -2211,7 +2211,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
     var repairExpanded by remember(refresh) { mutableStateOf(false) }
     val showRepair = repairExpanded || needsGuidance ||
         (hideBanners && enabled && !bannerBlocked &&
-            bannerStatus.contains("Couldn't"))
+            bannerStatus.contains("无法完成"))
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
         PageHeader("通知", onBack = onBack)
@@ -2322,8 +2322,8 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                         .padding(vertical = 6.dp)
                 )
                 Text(
-                    "Still seeing a banner? Use the app list below, or " +
-                        "Settings → Notifications → that app → turn off Banner.",
+                    "仍然看到横幅？请使用下方应用列表，或" +
+                        "设置 → 通知 → 对应应用 → 关闭“横幅”。",
                     color = SettingsMuted, fontSize = 13.sp, lineHeight = 17.sp,
                     modifier = Modifier.padding(bottom = 10.dp)
                 )
@@ -2332,9 +2332,9 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                 Prefs.headsUpAppliedByUs
             ) {
                 Text(
-                    "Shade and sound still work. If Mohnish Island is " +
-                        "removed while banners are hidden, they stay off " +
-                        "until restored (see Help).",
+                    "通知栏和声音仍可正常使用。如果灵动岛" +
+                        "在隐藏横幅时被卸载，横幅会保持关闭，" +
+                        "直到手动恢复（参见“帮助”）。",
                     color = SettingsMuted, fontSize = 13.sp, lineHeight = 17.sp,
                     modifier = Modifier.padding(bottom = 10.dp)
                 )
@@ -2451,12 +2451,12 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                 }
             )
             SettingsRow(
-                "Choose apps", null,
+                "选择多个应用", null,
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             if (!Prefs.notificationAppsConfigured) "所有应用"
-                            else "${Prefs.notificationApps.size} chosen",
+                            else "已选择 ${Prefs.notificationApps.size} 个应用",
                             color = SettingsMuted, fontSize = 13.5.sp
                         )
                     }
@@ -2913,7 +2913,7 @@ fun ProgressAppsPage(refresh: Int, onBack: () -> Unit) {
     var tick by remember { mutableIntStateOf(0) }
     @Suppress("UNUSED_EXPRESSION") tick
     Column(Modifier.fillMaxSize()) {
-        PageHeader("Download progress apps", onBack = onBack)
+        PageHeader("下载进度应用", onBack = onBack)
         SettingsCard {
             SettingsRow(
                 "仅所选应用", null,
@@ -2995,7 +2995,7 @@ fun AppPickerPage(
         PageHeader(title, onBack = onBack)
         if (!singleSelect) {
             Text(
-                if (allSelected) "所有应用" else "${selected.size} chosen",
+                if (allSelected) "所有应用" else "已选择 ${selected.size} 个",
                 color = SettingsMuted, fontSize = 13.sp,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
             )
