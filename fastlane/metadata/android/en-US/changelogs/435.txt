@@ -1,0 +1,1 @@
+Smoother swipe, message expand chevron with icon actions, compact recording card, solid Telegram popup, Join communities page, Check for update in Settings.

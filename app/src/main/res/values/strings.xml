@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">灵动岛</string>
+    <string name="accessibility_service_description">显示灵动岛，并同步时钟计时器卡片。所有数据均保留在本机。</string>
+</resources>

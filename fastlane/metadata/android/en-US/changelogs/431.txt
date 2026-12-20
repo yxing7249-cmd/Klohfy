@@ -1,0 +1,8 @@
+Mohnish Island v4.2.19
+- Faster return after removing the app from Recents
+- Live pills (music, charging, recording) no longer disappear on their own
+- New YouTube card with real thumbnail
+- Instant call controls: answer, mute, hold, speaker, decline
+- Download pill removes itself at 100%; newest live alert comes on top
+- Uninstall gets its own animation; volume panel no longer hides the island
+- Protect with Shizuku now stays on permanently once applied

@@ -1,0 +1,41 @@
+Mohnish Island brings a Dynamic Island-style live activity pill to Android. A small black pill sits at the top of your screen and shows what is happening right now. Tap it and it opens into a card with real controls. Swipe to move between activities, swipe a card away to dismiss it.
+
+Free and open source. Every feature is unlocked: no ads, no account, no tracking.
+
+LIVE CARDS
+Tap the pill to open a card, swipe to switch between activities:
+
+• Music — album art, play/pause, next/previous and a wavy seek bar
+• Charging — battery level with a perimeter arc, real watts and volts, temperature and time to full
+• Notifications — read and reply inline, then swipe away; optionally hide the phone's own banner so only the island shows. Only fresh messages appear; old unread ones are never resurfaced
+• Calls — answer/decline, end, speaker, mute and hold where the phone allows it
+• Navigation — turn arrow, distance and ETA (Google Maps)
+• Screen recording — elapsed time with working pause, resume and end
+• Voice recording — a red waveform pill and card
+• Timer and stopwatch — pause, resume and lap from the island
+• Flashlight — on/off and brightness levels where supported
+• Bluetooth — buds, headphones, speaker, watch, keyboard, mouse, gamepad and more animate in when they connect
+• Volume and brightness, downloads and uploads, sports scores, and a home-screen widget shown as an island card
+
+QUICK ALERTS
+A brief animated pill, then gone: low battery (the battery drains inside the pill), Wi-Fi, Bluetooth, airplane mode, hotspot, VPN, Do Not Disturb, silent/vibrate, unlock, app updated (the arrow becomes a tick), and more. A new alert replaces the current one instantly.
+
+BEHAVIOUR
+• Every collapsed pill is exactly the same size, whatever it shows
+• Status pills (music, charging, recording) stay until the task ends; notification pills leave after the display time you choose
+• Live cards dismiss in two steps (swipe, then tap Dismiss) so you never lose one by accident; notification cards swipe away directly
+• Settings follow your phone's light/dark theme on every screen
+• Built to survive reboot and Recents swipe as far as your phone's battery manager allows; the app walks you through the settings
+
+PRIVACY
+Nothing leaves your phone. The app has no internet permission, no analytics and no account. Notification text is shown on your screen and never logged. The built-in "Share diagnostics" report contains only structure (counts, states, timings), never message content, names or numbers.
+
+PERMISSIONS, IN SIMPLE WORDS
+The island only works if it can see what is happening on your phone and draw the pill over other apps: display over other apps (draws the pill), notification access (notifications, music, calls and navigation in the island), accessibility service (detects torch/recording state, taps recorder controls, keeps the pill alive), Bluetooth (connect/disconnect alerts), and optionally modify system settings (hides the phone's banner so only the island shows).
+
+Shizuku is optional and recommended for a few things Android does not let normal apps do, such as hiding phone banners permanently, silent-mode and brightness overrides, and call hold. Everything else works without it, and the app tells you honestly when a control is unavailable instead of showing a dead button.
+
+REQUIREMENTS
+Android 9 (API 28) or newer. Developed and tested mainly on an OPPO phone running ColorOS; other brands should work but are less tested, and aggressive battery managers may need the in-app "Keep island running" steps.
+
+Mohnish Island is an original, independent, open-source project. It is not affiliated with, endorsed by, or derived from the source code of Expressive Island, Apple Inc., or any other Dynamic Island product; "Dynamic Island" is a trademark of Apple Inc.

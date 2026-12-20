@@ -1,0 +1,1 @@
+Clean notification cards: swipe down for the full message, long-press for Reply, Mark as read and Mute with a smooth spring animation.

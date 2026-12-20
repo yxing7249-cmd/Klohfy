@@ -1,0 +1,1 @@
+Liquid glass settings redesign with floating bottom nav. Island now hides in landscape when that profile is off. New "Until dismissed" notification display option.

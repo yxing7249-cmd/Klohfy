@@ -1,0 +1,1 @@
+Fixed false Reconnect on Notification access and Accessibility, capsule alerts receiver, and island window self-heal.

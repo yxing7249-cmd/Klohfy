@@ -1,0 +1,6 @@
+Mohnish Island v4.2.12
+
+• Official releases are now signed with the project's release key, so future updates install cleanly over this version.
+• Distribution polish: store metadata, Obtainium auto-update support and a project landing page.
+
+Important for existing users: if you installed an older debug-signed build (v4.2.11 or earlier), Android will not install this release over it. Uninstall the old app once, then install v4.2.12. After that, updates work normally.

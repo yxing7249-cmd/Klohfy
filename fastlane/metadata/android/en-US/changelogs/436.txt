@@ -1,0 +1,1 @@
+Apple-style card redesign: one-line stopwatch, balanced message actions, compact cards everywhere, no clipped notification text.

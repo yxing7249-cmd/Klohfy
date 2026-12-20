@@ -1,0 +1,7 @@
+Mohnish Island v4.2.13
+
+• Recents-swipe persistence: settings now run in a separate UI process, so swiping the app card away no longer kills the island.
+• Stronger restart nets: exact-alarm changes re-arm immediately, heartbeat retries never get pushed later, and updates re-arm everything.
+• Setup checklist adds Quick freeze, with honest confirm switches where Android cannot verify a ColorOS toggle.
+
+Honest limit: after Force stop, open Mohnish Island once — Android blocks every app until you do.

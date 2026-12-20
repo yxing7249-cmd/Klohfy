@@ -1,0 +1,1 @@
+Fix false Reconnect status for notification/accessibility permissions; auto-rebind listener; honest Shizuku/call-controls state.

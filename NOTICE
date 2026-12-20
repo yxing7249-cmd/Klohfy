@@ -1,0 +1,54 @@
+Mohnish Island
+Copyright (c) 2026 Mohnish
+
+The Mohnish Island source code in this repository is licensed under the
+MIT License (see LICENSE). The third-party components below keep their
+own licenses; the MIT license above does not replace them.
+
+Bundled in this repository
+---------------------------
+- Plus Jakarta Sans font (app/src/main/res/font/plus_jakarta_*.ttf)
+  Copyright 2020 The Plus Jakarta Sans Project Authors
+  (https://github.com/tokotype/PlusJakartaSans)
+  Licensed under the SIL Open Font License, Version 1.1.
+  The license text is embedded in the font files and is available at
+  https://scripts.sil.org/OFL
+  The font is redistributed unmodified. Per the OFL, the font itself
+  must not be sold on its own, and modified versions must not use the
+  reserved font name.
+
+- Material Symbols icon path data (vendored in IslandIcons.kt)
+  Copyright Google LLC, from google/material-design-icons.
+  Licensed under the Apache License, Version 2.0.
+
+- Gradle Wrapper (gradle/wrapper/gradle-wrapper.jar, gradlew, gradlew.bat)
+  Copyright Gradle Inc.
+  Licensed under the Apache License, Version 2.0.
+
+Fetched at build time (not committed)
+-------------------------------------
+- AndroidX, Jetpack Compose, Material 3, Material Icons Core
+  (androidx.*) — Apache License, Version 2.0 (Google).
+- Kotlin standard library and Kotlin Compose compiler plugin
+  (org.jetbrains.kotlin.*) — Apache License, Version 2.0 (JetBrains).
+- Android Gradle Plugin (com.android.application)
+  — Apache License, Version 2.0 (Google).
+- Backdrop liquid-glass engine (io.github.kyant0:backdrop and
+  io.github.kyant0:shapes) — Apache License, Version 2.0,
+  Copyright Kyant0 (github.com/Kyant0/AndroidLiquidGlass).
+  The settings bottom-nav/toggle drag mechanics in LiquidGlass.kt
+  are adapted from that project's catalog example components
+  (LiquidBottomTabs / LiquidToggle), Apache License, Version 2.0.
+- Shizuku API (dev.rikka.shizuku:api and :provider, 13.1.5)
+  — MIT License, Copyright Rikka (RikkaApps/Shizuku-API).
+  The Shizuku manager app itself is a separate app, is not included
+  in this repository, and is not redistributed here.
+- JUnit 4 (testImplementation only, not shipped in the app)
+  — Eclipse Public License, Version 1.0.
+
+Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+Mohnish Island is an original, independent project. It is not affiliated
+with, endorsed by, or derived from the source code of Expressive Island,
+Apple Inc., or any other Dynamic Island product. "Dynamic Island" is a
+trademark of Apple Inc.
