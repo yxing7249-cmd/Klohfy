@@ -243,10 +243,10 @@ private fun tabFor(page: Page): Int = when (page) {
 @Composable
 private fun GlassBottomNav(page: Page, backdrop: Backdrop, onTab: (Page) -> Unit) {
     val tabs = listOf(
-        Triple(Glyph.HOME, Page.HOME, "Home"),
-        Triple(Glyph.TUNE, Page.APPEARANCE, "Customize"),
-        Triple(Glyph.APPS, Page.SUPPORTED, "Features"),
-        Triple(Glyph.SETTINGS, Page.ADVANCED, "Settings")
+        Triple(Glyph.HOME, Page.HOME, "主页"),
+        Triple(Glyph.TUNE, Page.APPEARANCE, "自定义"),
+        Triple(Glyph.APPS, Page.SUPPORTED, "功能"),
+        Triple(Glyph.SETTINGS, Page.ADVANCED, "设置")
     )
     val selected = tabFor(page)
     val dark = LocalSettingsPalette.current.dark
@@ -514,18 +514,18 @@ fun SettingsRoot() {
                 navigate(Page.BLUETOOTH)
             }
             Page.CALIBRATION -> CalibrationPage(onBack = { goBack() }) { navigate(it) }
-            Page.PROFILE_PORTRAIT -> ProfileCalibrationPage("portrait", "Portrait") {
+            Page.PROFILE_PORTRAIT -> ProfileCalibrationPage("portrait", "竖屏") {
                 goBack()
             }
-            Page.PROFILE_LANDSCAPE -> ProfileCalibrationPage("landscape", "Landscape") {
+            Page.PROFILE_LANDSCAPE -> ProfileCalibrationPage("landscape", "横屏") {
                 goBack()
             }
             Page.PROFILE_UNFOLDED_PORTRAIT ->
-                ProfileCalibrationPage("unfolded_portrait", "Unfolded Portrait") {
+                ProfileCalibrationPage("unfolded_portrait", "展开竖屏") {
                     navigate(Page.CALIBRATION)
                 }
             Page.PROFILE_UNFOLDED_LANDSCAPE ->
-                ProfileCalibrationPage("unfolded_landscape", "Unfolded Landscape") {
+                ProfileCalibrationPage("unfolded_landscape", "展开横屏") {
                     navigate(Page.CALIBRATION)
                 }
             Page.BLUETOOTH -> BluetoothPage(refresh) { goBack() }
@@ -609,12 +609,12 @@ private fun TelegramJoinPopup() {
             }
             Spacer(Modifier.height(14.dp))
             Text(
-                "Join Telegram", fontSize = 20.sp,
+                "加入 Telegram 群组", fontSize = 20.sp,
                 fontWeight = FontWeight.Bold, color = SettingsText
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                "Updates + bug reports",
+                "更新与问题反馈",
                 color = SettingsMuted, fontSize = 14.sp
             )
             Spacer(Modifier.height(18.dp))
@@ -646,7 +646,7 @@ private fun TelegramJoinPopup() {
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    "Join", color = Color.White, fontSize = 16.sp,
+                    "加入", color = Color.White, fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold
                 )
             }
@@ -676,14 +676,14 @@ private fun TelegramJoinPopup() {
                 }
                 Spacer(Modifier.width(10.dp))
                 Text(
-                    "Do not show this again",
+                    "不再显示",
                     color = SettingsText, fontSize = 14.sp
                 )
             }
             if (canDismiss) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Later", color = SettingsMuted, fontSize = 15.sp,
+                    "稍后", color = SettingsMuted, fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.clickable(
                         interactionSource = remember {
@@ -705,7 +705,7 @@ fun PageHeader(title: String, subtitle: String? = null, onBack: (() -> Unit)? = 
             if (onBack != null) {
                 Box(
                     Modifier.size(44.dp).clip(CircleShape).background(SettingsDisc)
-                        .semantics { role = Role.Button; contentDescription = "Back" }
+                        .semantics { role = Role.Button; contentDescription = "返回" }
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
@@ -946,9 +946,9 @@ fun PrimaryButton(text: String, height: Int = 56, onClick: () -> Unit) {
 fun StatusChip(granted: Boolean, reconnect: Boolean = false) {
     Text(
         when {
-            reconnect -> "Reconnect ›"
-            granted -> "✓ On"
-            else -> "Fix ›"
+            reconnect -> "重新连接 ›"
+            granted -> "✓ 已开启"
+            else -> "修复 ›"
         },
         color = when {
             reconnect -> SettingsAmber
@@ -963,7 +963,7 @@ fun StatusChip(granted: Boolean, reconnect: Boolean = false) {
 fun PreviewButton(onClick: () -> Unit) {
     Box(
         Modifier.size(32.dp).clip(CircleShape).background(SettingsDisc)
-            .semantics { role = Role.Button; contentDescription = "Preview" }
+            .semantics { role = Role.Button; contentDescription = "预览" }
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null
@@ -1003,15 +1003,15 @@ fun SetupPage(
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
         PageHeader(
-            if (firstRun) "Set up Mohnish Island" else "Permissions",
+            if (firstRun) "设置灵动岛" else "权限",
             onBack = onBack
         )
-        SectionHeader("Needed")
+        SectionHeader("需要授权")
         SettingsCard {
             SettingsRow(
-                "Notification access",
+                "通知访问权限",
                 if (listenerGranted && !listenerBound)
-                    "Tap, turn off, turn on again"
+                    "点按后关闭，再重新开启"
                 else null,
                 trailing = {
                     StatusChip(
@@ -1026,9 +1026,9 @@ fun SetupPage(
                 )
             }
             SettingsRow(
-                "Accessibility",
+                "无障碍权限",
                 if (accessibilityGranted && !accessibilityBound)
-                    "Tap, turn off, turn on again"
+                    "点按后关闭，再重新开启"
                 else null,
                 trailing = {
                     StatusChip(
@@ -1043,11 +1043,11 @@ fun SetupPage(
                 )
             }
             SettingsRow(
-                "Why Accessibility?", null,
+                "为什么需要无障碍权限？", null,
                 trailing = { GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp) }
             ) { onWhyAccessibility() }
             SettingsRow(
-                "Show over apps",
+                "显示在其他应用上层",
                 null,
                 trailing = { StatusChip(overlayGranted) }
             ) {
@@ -1059,10 +1059,10 @@ fun SetupPage(
                 )
             }
         }
-        SectionHeader("Optional")
+        SectionHeader("可选")
         SettingsCard {
             SettingsRow(
-                "Change brightness",
+                "调节亮度",
                 null,
                 trailing = { StatusChip(writeGranted) }
             ) {
@@ -1081,7 +1081,7 @@ fun SetupPage(
                         StatusChip(shizukuReady)
                     } else {
                         Text(
-                            "Not running", color = SettingsMuted,
+                            "未运行", color = SettingsMuted,
                             fontWeight = FontWeight.Bold, fontSize = 13.5.sp
                         )
                     }
@@ -1094,7 +1094,7 @@ fun SetupPage(
                 nm?.areNotificationsEnabled() == true
             }
             SettingsRow(
-                "Island notification",
+                "灵动岛通知",
                 null,
                 trailing = { StatusChip(notifAllowed) }
             ) { KeepAliveGuide.openNotifications(context) }
@@ -1102,7 +1102,7 @@ fun SetupPage(
             @Suppress("UNUSED_EXPRESSION") callTick
             val companionOn = CallControlHub.companionEnabled(context)
             SettingsRow(
-                "Call controls",
+                "通话控制",
                 CallControlHub.setupState(context),
                 trailing = {
                     BlueSwitch(companionOn) {
@@ -1122,7 +1122,7 @@ fun SetupPage(
                 ) == android.content.pm.PackageManager.PERMISSION_GRANTED
             }
             SettingsRow(
-                "Answer SIM calls",
+                "接听 SIM 卡来电",
                 null,
                 trailing = { StatusChip(answerPerm) }
             ) {
@@ -1134,7 +1134,7 @@ fun SetupPage(
                 callTick++
             }
         }
-        SectionHeader("Keep island running")
+        SectionHeader("保持灵动岛运行")
         SettingsCard {
             // Persisted verified state shows at once on reopen;
             // entry readback below re-measures and corrects it
@@ -1146,10 +1146,10 @@ fun SetupPage(
                 mutableStateOf(
                     when {
                         Prefs.shizukuProtectedVerified ->
-                            "Protected · verified"
+                            "已保护 · 已验证"
                         ShizukuHelper.isReady() ->
-                            "Tap to protect from Recents kill"
-                        else -> "Needs Shizuku running"
+                            "点按以防止从最近任务中被清理"
+                        else -> "需要先运行 Shizuku"
                     }
                 )
             }
@@ -1165,22 +1165,22 @@ fun SetupPage(
                 }
             }
             SettingsRow(
-                "Protect with Shizuku",
+                "使用 Shizuku 保护",
                 protectText,
                 trailing = { StatusChip(protectOn) }
             ) {
                 if (!ShizukuHelper.isRunning()) {
-                    protectText = "Start Shizuku first"
+                    protectText = "请先启动 Shizuku"
                 } else if (!ShizukuHelper.isGranted()) {
                     ShizukuHelper.requestPermission()
-                    protectText = "Allow Shizuku, then tap again"
+                    protectText = "授权 Shizuku 后再次点按"
                 } else {
-                    protectText = "Applying…"
+                    protectText = "正在应用…"
                     Thread {
                         val r = ShizukuProtect.apply(context)
                         protectOn = r?.protected == true
                         protectText = r?.summary()
-                            ?: "Shizuku did not answer · retry"
+                            ?: "Shizuku 无响应 · 重试"
                     }.start()
                 }
             }
@@ -1189,8 +1189,8 @@ fun SetupPage(
                 pm?.isIgnoringBatteryOptimizations(context.packageName) == true
             }
             SettingsRow(
-                "Battery",
-                "Set to Unrestricted",
+                "电池",
+                "设为不受限制",
                 trailing = { StatusChip(batteryUnrestricted) }
             ) {
                 // ColorOS silently ignores the direct request on some
@@ -1211,14 +1211,14 @@ fun SetupPage(
                 }
                 Toast.makeText(
                     context,
-                    if (opened) "Set Battery to Unrestricted"
-                    else "Settings → Apps → Mohnish Island → Battery",
+                    if (opened) "将电池使用设为不受限制"
+                    else "设置 → 应用 → 灵动岛 → 电池",
                     Toast.LENGTH_LONG
                 ).show()
             }
             val exactAllowed = remember(refresh) { IslandService.exactAlarmsAllowed(context) }
             SettingsRow(
-                "Restart after swipe",
+                "滑动清理后重新启动",
                 null,
                 trailing = { StatusChip(exactAllowed) }
             ) { KeepAliveGuide.openExactAlarm(context) }
@@ -1226,22 +1226,22 @@ fun SetupPage(
             @Suppress("UNUSED_EXPRESSION") tick
             // No API can verify these ColorOS toggles: rows open the
             // right screen and the switch is honest user confirmation,
-            // never a fake measured "On". Battery + exact alarm above
+            // never a fake measured "开启". Battery + exact alarm above
             // are the two rows Android can actually verify.
             listOf(
-                "auto_launch" to "Auto-launch",
-                "background_activity" to "Background activity",
-                "quick_freeze" to "Quick freeze",
-                "recents_lock" to "Lock in Recents",
-                "pause_unused" to "Pause if unused"
+                "auto_launch" to "自动启动",
+                "background_activity" to "后台活动",
+                "quick_freeze" to "快速冻结",
+                "recents_lock" to "在最近任务中锁定",
+                "pause_unused" to "未使用时暂停"
             ).forEach { (key, title) ->
                 val confirmed = Prefs.keepAliveConfirmed(key)
                 SettingsRow(
                     title,
                     when (key) {
                         "pause_unused", "quick_freeze" ->
-                            "Turn this off · confirm here"
-                        else -> "Confirm here after setting"
+                            "关闭此选项 · 返回此处确认"
+                        else -> "设置完成后在此确认"
                     },
                     trailing = {
                         BlueSwitch(confirmed) {
@@ -1259,20 +1259,20 @@ fun SetupPage(
                             KeepAliveGuide.openQuickFreeze(context)
                             Toast.makeText(
                                 context,
-                                "Turn off Quick freeze / deep sleep for Mohnish Island",
+                                "关闭灵动岛的快速冻结/深度休眠",
                                 Toast.LENGTH_LONG
                             ).show()
                         }
                         "recents_lock" -> Toast.makeText(
                             context,
-                            "Recents → long-press Mohnish Island → Lock",
+                            "最近任务 → 长按灵动岛 → 锁定",
                             Toast.LENGTH_LONG
                         ).show()
                         "pause_unused" -> {
                             KeepAliveGuide.openPauseUnused(context)
                             Toast.makeText(
                                 context,
-                                "Turn off Pause app activity if unused",
+                                "关闭“未使用时暂停应用活动”",
                                 Toast.LENGTH_LONG
                             ).show()
                         }
@@ -1284,7 +1284,7 @@ fun SetupPage(
         if (firstRun) {
             Spacer(Modifier.height(22.dp))
             Column(Modifier.padding(horizontal = 20.dp)) {
-                PrimaryButton("Done", 56) { onDone() }
+                PrimaryButton("完成", 56) { onDone() }
                 Spacer(Modifier.height(10.dp))
                 Box(
                     Modifier.fillMaxWidth().height(44.dp).clip(RoundedCornerShape(50))
@@ -1295,7 +1295,7 @@ fun SetupPage(
                         ) { onDone() },
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("Later", color = SettingsMuted, fontWeight = FontWeight.SemiBold)
+                    Text("稍后", color = SettingsMuted, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -1305,7 +1305,7 @@ fun SetupPage(
 @Composable
 fun AccessibilityWhyPage(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
-        PageHeader("Why Accessibility?", onBack = onBack)
+        PageHeader("为什么需要无障碍权限？", onBack = onBack)
         SettingsCard {
             Text(
                 "Mohnish Island uses Accessibility to show the island over " +
@@ -1346,22 +1346,22 @@ fun CommunitiesPage(onBack: () -> Unit) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(bottom = 28.dp)
     ) {
-        PageHeader("Join communities", onBack = onBack)
+        PageHeader("加入社区", onBack = onBack)
         SettingsCard {
             SettingsRow(
-                "Telegram channel", "Updates + releases",
+                "Telegram 频道", "更新与版本发布",
                 trailing = {
                     GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp)
                 }
             ) { open(TELEGRAM_URL) }
             SettingsRow(
-                "Discussion group", "Chat + bug reports",
+                "讨论群组", "交流与问题反馈",
                 trailing = {
                     GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp)
                 }
             ) { open(TELEGRAM_CHAT_URL) }
             SettingsRow(
-                "WhatsApp community", null,
+                "WhatsApp 社区", null,
                 trailing = {
                     GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp)
                 }
@@ -1375,52 +1375,52 @@ fun CommunitiesPage(onBack: () -> Unit) {
 fun HelpPage(onBack: () -> Unit, onWhyAccessibility: () -> Unit) {
     val context = LocalContext.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
-        PageHeader("Help", onBack = onBack)
+        PageHeader("帮助", onBack = onBack)
         SettingsCard {
             HelpItem(
-                "Island not showing?",
-                "Open Permissions and fix anything marked Fix."
+                "灵动岛没有显示？",
+                "打开“权限”页面，修复所有标记为“修复”的项目。"
             )
             SettingsRow(
-                "Why Accessibility?", null,
+                "为什么需要无障碍权限？", null,
                 trailing = { GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp) }
             ) { onWhyAccessibility() }
             HelpItem(
-                "Duplicate pop-ups?",
+                "通知弹窗重复出现？",
                 "Turn on Hide phone banners in Notifications. " +
                     "Sound and shade stay."
             )
             HelpItem(
-                "Some notifications don't show",
+                "部分通知没有显示",
                 "Silent notifications are skipped. In Android Settings, " +
                     "set that app's notifications to Alerting."
             )
             HelpItem(
-                "Reorder live activities",
-                "Long-press the handle and drag."
+                "调整实时活动顺序",
+                "长按拖动手柄即可调整顺序。"
             )
             HelpItem(
-                "Bluetooth devices",
+                "蓝牙设备",
                 "Turning one off only hides its island pill. " +
                     "It still connects normally."
             )
             HelpItem(
-                "After Force stop",
+                "强行停止后",
                 "Open Mohnish Island once — Android blocks everything " +
                     "until you do. Same before first launch."
             )
             HelpItem(
-                "Banners stuck off?",
+                "横幅通知无法恢复？",
                 "Turn off Hide phone banners first. If that fails, run: " +
                     HeadsUpBlock.RESTORE_COMMAND
             )
             HelpItem(
-                "Something broken?",
-                "Advanced → Share diagnostics, and send the file."
+                "遇到问题？",
+                "进入“高级设置”→“分享诊断信息”，然后发送生成的文件。"
             )
             HelpItem(
-                "Auto-update",
-                "Add this app in Obtainium for automatic updates."
+                "自动更新",
+                "将此应用添加到 Obtainium，即可自动更新。"
             )
         }
     }
@@ -1498,7 +1498,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
                     .background(SettingsDisc)
                     .semantics {
                         role = Role.Button
-                        contentDescription = "Advanced"
+                        contentDescription = "高级设置"
                     }
                     .clickable(
                         interactionSource = remember {
@@ -1625,7 +1625,7 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
                             role = Role.Switch
                             contentDescription =
                                 MasterSwitchLogic.POWER_DESCRIPTION
-                            stateDescription = if (master) "On" else "Off"
+                            stateDescription = if (master) "开启" else "Off"
                         }
                         .clickable(
                             interactionSource = masterInteraction,
@@ -1669,24 +1669,24 @@ fun HomePage(refresh: Int, navigate: (Page) -> Unit) {
         // subtitle only where it carries news.
         val notifSubtitle = when {
             !Prefs.notificationsEnabled -> "Off"
-            !Prefs.notificationAppsConfigured -> "All apps"
+            !Prefs.notificationAppsConfigured -> "所有应用"
             else -> "${Prefs.notificationApps.size} apps"
         }
-        HomeNavRow(Glyph.APPS, "Live activities") {
+        HomeNavRow(Glyph.APPS, "实时活动") {
             navigate(Page.SUPPORTED)
         }
-        HomeNavRow(Glyph.NOTIFICATIONS, "Notifications", notifSubtitle) {
+        HomeNavRow(Glyph.NOTIFICATIONS, "通知", notifSubtitle) {
             navigate(Page.NOTIFICATIONS)
         }
-        HomeNavRow(Glyph.BOLT, "Quick alerts") { navigate(Page.CAPSULE) }
-        HomeNavRow(Glyph.TUNE, "Tap & press") { navigate(Page.SHORTCUTS) }
-        HomeNavRow(Glyph.MOON, "Appearance") { navigate(Page.APPEARANCE) }
+        HomeNavRow(Glyph.BOLT, "快捷提醒") { navigate(Page.CAPSULE) }
+        HomeNavRow(Glyph.TUNE, "点击与长按") { navigate(Page.SHORTCUTS) }
+        HomeNavRow(Glyph.MOON, "外观") { navigate(Page.APPEARANCE) }
         HomeNavRow(
-            Glyph.LOCK, "Permissions",
+            Glyph.LOCK, "权限",
             if (missing > 0) "$missing missing" else null,
             subtitleColor = SettingsAmber
         ) { navigate(Page.SETUP) }
-        HomeNavRow(Glyph.SETTINGS, "Advanced") { navigate(Page.ADVANCED) }
+        HomeNavRow(Glyph.SETTINGS, "高级设置") { navigate(Page.ADVANCED) }
     }
 }
 
@@ -1749,23 +1749,23 @@ fun AppearancePage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
     var lockScreen by remember(refresh) { mutableStateOf(Prefs.showOnLockScreen) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
-        PageHeader("Appearance", onBack = onBack)
+        PageHeader("外观", onBack = onBack)
         SettingsCard {
             Column(Modifier.padding(vertical = 12.dp)) {
                 Text(
-                    "Theme", fontSize = 16.sp,
+                    "主题", fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold, color = SettingsText
                 )
                 Spacer(Modifier.height(10.dp))
                 GlassSegmented(
-                    listOf("System", "Light", "Dark"), theme
+                    listOf("跟随系统", "浅色", "深色"), theme
                 ) {
                     theme = it
                     SettingsThemeState.updateMode(it)
                 }
             }
             SettingsRow(
-                "Pure black", null,
+                "纯黑色", null,
                 trailing = {
                     BlueSwitch(pureBlack) {
                         pureBlack = it
@@ -1774,7 +1774,7 @@ fun AppearancePage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
                 }
             )
             SettingsRow(
-                "Pure black island", null,
+                "灵动岛纯黑模式", null,
                 trailing = {
                     var pureIsland by remember(refresh) {
                         mutableStateOf(Prefs.pureBlackIsland)
@@ -1785,12 +1785,12 @@ fun AppearancePage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
                 }
             )
             SettingsRow(
-                "Show on lock screen", null,
+                "在锁屏界面显示", null,
                 trailing = {
                     BlueSwitch(lockScreen) { lockScreen = it; Prefs.showOnLockScreen = it }
                 }
             )
-            SettingsRow("Island position") { navigate(Page.CALIBRATION) }
+            SettingsRow("灵动岛位置") { navigate(Page.CALIBRATION) }
         }
     }
 }
@@ -1807,16 +1807,16 @@ fun AdvancedPage(
     var burnLevel by remember(refresh) { mutableStateOf(Prefs.burnInLevel) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
-        PageHeader("Advanced", onBack = onBack)
+        PageHeader("高级设置", onBack = onBack)
         SettingsCard {
             SettingsRow(
-                "Swipe away to stop", null,
+                "滑动关闭", null,
                 trailing = {
                     BlueSwitch(swipeStop) { swipeStop = it; Prefs.swipeToStop = it }
                 }
             )
             SettingsRow(
-                "Burn-in protection", null,
+                "防烧屏保护", null,
                 trailing = {
                     BlueSwitch(burnIn) { burnIn = it; Prefs.burnInEnabled = it }
                 }
@@ -1824,9 +1824,9 @@ fun AdvancedPage(
             // Stored values unchanged (Subtle/Balanced/Enhanced).
             Column(Modifier.padding(start = 16.dp)) {
             listOf(
-                "Subtle" to "Low",
-                "Balanced" to "Medium",
-                "Enhanced" to "High"
+                "轻微" to "低",
+                "均衡" to "中",
+                "增强" to "高"
             ).forEach { (level, label) ->
                 SettingsRow(
                     label, null,
@@ -1837,10 +1837,10 @@ fun AdvancedPage(
                 }
             }
             }
-            SettingsRow("Test island") {
+            SettingsRow("测试灵动岛") {
                 if (OverlayController.grantedNotBound(context)) {
                     Toast.makeText(
-                        context, "Turn Accessibility off, then on",
+                        context, "关闭无障碍权限后再重新开启",
                         Toast.LENGTH_LONG
                     ).show()
                     try {
@@ -1855,9 +1855,9 @@ fun AdvancedPage(
                     Previews.show(context, "media")
                 }
             }
-            SettingsRow("Share diagnostics") { DiagLog.share(context) }
+            SettingsRow("分享诊断信息") { DiagLog.share(context) }
             SettingsRow(
-                "Check for update", null,
+                "检查更新", null,
                 trailing = { GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp) }
             ) {
                 // No INTERNET permission by design: browser check.
@@ -1871,10 +1871,10 @@ fun AdvancedPage(
                 } catch (e: Exception) { /* no browser */ }
             }
             SettingsRow(
-                "Join communities", null,
+                "加入社区", null,
                 trailing = { GlyphIcon(Glyph.CHEVRON_RIGHT, SettingsChevron, 20.dp) }
             ) { onCommunities() }
-            SettingsRow("Help") { onHelp() }
+            SettingsRow("帮助") { onHelp() }
         }
     }
 }
@@ -1915,10 +1915,10 @@ fun SupportedAppsPage(refresh: Int, onBack: () -> Unit, onProgressApps: () -> Un
     val allEnabled = Prefs.INTEGRATIONS.all { Prefs.integrationEnabled(it.first) }
 
     Column(Modifier.fillMaxSize()) {
-        PageHeader("Live activities", onBack = onBack)
+        PageHeader("实时活动", onBack = onBack)
         SettingsCard {
             SettingsRow(
-                "All live activities", null,
+                "所有实时活动", null,
                 trailing = {
                     BlueSwitch(allEnabled) { enabled ->
                         Prefs.INTEGRATIONS.forEach {
@@ -1943,7 +1943,7 @@ fun SupportedAppsPage(refresh: Int, onBack: () -> Unit, onProgressApps: () -> Un
             !Prefs.integrationEnabled("navigation")
         ) {
             SettingsCard {
-                SettingsRow("Directions is off", null)
+                SettingsRow("导航功能已关闭", null)
             }
         }
         LazyColumn(
@@ -1961,7 +1961,7 @@ fun SupportedAppsPage(refresh: Int, onBack: () -> Unit, onProgressApps: () -> Un
                 ) {
                     Box(
                         Modifier.size(34.dp)
-                            .semantics { contentDescription = "Reorder" }
+                            .semantics { contentDescription = "重新排序" }
                             .pointerInput(key) {
                                 detectDragGesturesAfterLongPress(
                                     onDragStart = { },
@@ -2002,7 +2002,7 @@ fun SupportedAppsPage(refresh: Int, onBack: () -> Unit, onProgressApps: () -> Un
                         } else Prefs.integrationEnabled(key)
                         if (!rowEnabled) {
                             Toast.makeText(
-                                context, "Turn on $name first",
+                                context, "请先开启$name",
                                 Toast.LENGTH_SHORT
                             ).show()
                         } else {
@@ -2085,10 +2085,10 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
     val capsuleShowing = IslandState.state.value.capsule != null
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
-        PageHeader("Tap & press", onBack = onBack)
+        PageHeader("点击与长按", onBack = onBack)
         SettingsCard {
             SettingsRow(
-                "Single tap",
+                "单击",
                 if (singleEnabled) Actions.label(Prefs.singleTapAction) else "Off",
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2100,7 +2100,7 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
             ) {
                 if (capsuleShowing) {
                     Toast.makeText(
-                        context, "Close the pill first",
+                        context, "请先关闭灵动岛提示",
                         Toast.LENGTH_SHORT
                     ).show()
                 } else {
@@ -2111,7 +2111,7 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
                 }
             }
             SettingsRow(
-                "Long press",
+                "长按",
                 if (longEnabled) Actions.label(Prefs.longPressAction) else "Off",
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2123,7 +2123,7 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
             ) {
                 if (capsuleShowing) {
                     Toast.makeText(
-                        context, "Close the pill first",
+                        context, "请先关闭灵动岛提示",
                         Toast.LENGTH_SHORT
                     ).show()
                 } else {
@@ -2137,17 +2137,17 @@ fun ShortcutsPage(refresh: Int, onBack: () -> Unit, navigate: (Page) -> Unit) {
         Spacer(Modifier.height(14.dp))
         SettingsCard {
             SettingsRow(
-                "Vibrate on tap", null,
+                "点击时振动", null,
                 trailing = {
                     BlueSwitch(haptics) { haptics = it; Prefs.hapticEnabled = it }
                 }
             )
             SettingsRow(
-                "Vibration",
+                "振动",
                 when (pattern) {
-                    "two" -> "Two taps"
-                    "three" -> "Three taps"
-                    else -> "One tap"
+                    "two" -> "双击"
+                    "three" -> "三击"
+                    else -> "单击"
                 }
             ) {
                 pattern = when (pattern) {
@@ -2165,7 +2165,7 @@ fun ActionPickerPage(single: Boolean, onBack: () -> Unit, onPickApp: () -> Unit)
     val selected = if (single) Prefs.singleTapAction else Prefs.longPressAction
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
         PageHeader(
-            if (single) "Single tap" else "Long press",
+            if (single) "单击" else "长按",
             onBack = onBack
         )
         SettingsCard {
@@ -2201,8 +2201,8 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
     val bannerStatus = remember(refresh, bannerTick, hideBanners, enabled) {
         HeadsUpBlock.status(context)
     }
-    val bannerBlocked = bannerStatus.startsWith("Blocked") ||
-        bannerStatus.startsWith("Already blocked")
+    val bannerBlocked = bannerStatus.startsWith("已屏蔽") ||
+        bannerStatus.startsWith("已屏蔽")
     val needsGuidance = hideBanners && enabled && !bannerBlocked &&
         !HeadsUpBlock.mechanismAvailable(context)
     // Repair text stays collapsed while healthy; it opens on its
@@ -2214,12 +2214,12 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
             bannerStatus.contains("Couldn't"))
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
-        PageHeader("Notifications", onBack = onBack)
+        PageHeader("通知", onBack = onBack)
         if (!listenerGranted || !listenerBound) {
             SettingsCard {
                 SettingsRow(
-                    "Notification access needed",
-                    if (listenerGranted) "Tap, turn off, turn on again" else null,
+                    "需要通知访问权限",
+                    if (listenerGranted) "点按后关闭，再重新开启" else null,
                     trailing = {
                         StatusChip(listenerGranted, reconnect = listenerGranted)
                     }
@@ -2234,7 +2234,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
         }
         SettingsCard {
             SettingsRow(
-                "Show notifications", null,
+                "显示通知", null,
                 trailing = {
                     BlueSwitch(enabled) {
                         enabled = it
@@ -2247,7 +2247,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                 }
             )
             SettingsRow(
-                "Hide phone banners",
+                "隐藏手机横幅",
                 null,
                 trailing = {
                     BlueSwitch(hideBanners) {
@@ -2270,7 +2270,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                 Modifier.fillMaxWidth()
                     .semantics {
                         role = Role.Button
-                        contentDescription = "Banner repair"
+                        contentDescription = "横幅修复"
                     }
                     .clickable(
                         interactionSource = remember {
@@ -2297,14 +2297,14 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
             }
             if (showRepair && needsGuidance) {
                 Text(
-                    "Turn on Shizuku in Permissions, or grant once via ADB. Tap to copy:",
+                    "请在“权限”中启动 Shizuku，或通过 ADB 授权一次。点按即可复制：",
                     color = SettingsMuted, fontSize = 13.sp, lineHeight = 17.sp
                 )
                 Text(
                     HeadsUpBlock.GRANT_COMMAND,
                     color = SettingsAccentText, fontSize = 12.5.sp, lineHeight = 17.sp,
                     modifier = Modifier
-                        .semantics { role = Role.Button; contentDescription = "Copy grant command" }
+                        .semantics { role = Role.Button; contentDescription = "复制授权命令" }
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
@@ -2317,7 +2317,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                                     "grant", HeadsUpBlock.GRANT_COMMAND
                                 )
                             )
-                            Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "已复制", Toast.LENGTH_SHORT).show()
                         }
                         .padding(vertical = 6.dp)
                 )
@@ -2346,7 +2346,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
             }
             if (showRepair && hideBanners && recentPkgs.isNotEmpty()) {
                 Text(
-                    "Banner still showing? Turn off Banner for that app:",
+                    "横幅仍然显示？请关闭该应用的“横幅”通知：",
                     color = SettingsMuted, fontSize = 13.sp,
                     modifier = Modifier.padding(top = 6.dp, bottom = 4.dp)
                 )
@@ -2376,7 +2376,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
             }
             Column(Modifier.padding(vertical = 12.dp)) {
                 Text(
-                    "Style", fontSize = 16.sp, fontWeight = FontWeight.Medium,
+                    "样式", fontSize = 16.sp, fontWeight = FontWeight.Medium,
                     color = SettingsText
                 )
                 Spacer(Modifier.height(10.dp))
@@ -2385,8 +2385,8 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                         .background(SettingsTrack).padding(4.dp)
                 ) {
                     listOf(
-                        "minimized" to "Small pill",
-                        "expanded" to "Full card"
+                        "minimized" to "小胶囊",
+                        "expanded" to "完整卡片"
                     ).forEach { (value, label) ->
                         Box(
                             Modifier.weight(1f).clip(RoundedCornerShape(50))
@@ -2414,7 +2414,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
             Column(Modifier.padding(vertical = 12.dp)) {
                 Row(Modifier.fillMaxWidth()) {
                     Text(
-                        "Hide after", fontSize = 16.sp,
+                        "隐藏延迟", fontSize = 16.sp,
                         fontWeight = FontWeight.Medium, color = SettingsText,
                         modifier = Modifier.weight(1f)
                     )
@@ -2442,7 +2442,7 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                 )
             }
             SettingsRow(
-                "OTP copy", "Tap pill to copy code",
+                "验证码复制", "点按灵动岛提示即可复制验证码",
                 trailing = {
                     BlueSwitch(otpCopy) {
                         otpCopy = it
@@ -2455,14 +2455,14 @@ fun NotificationsPage(refresh: Int, onBack: () -> Unit, onSelectApps: () -> Unit
                 trailing = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            if (!Prefs.notificationAppsConfigured) "All apps"
+                            if (!Prefs.notificationAppsConfigured) "所有应用"
                             else "${Prefs.notificationApps.size} chosen",
                             color = SettingsMuted, fontSize = 13.5.sp
                         )
                     }
                 }
             ) { onSelectApps() }
-            SettingsRow("Send test") {
+            SettingsRow("发送测试通知") {
                 IslandService.start(context)
                 Previews.show(context, "message_alerts")
             }
@@ -2481,7 +2481,7 @@ fun CapsulePage(refresh: Int, onBack: () -> Unit, onBluetooth: () -> Unit) {
     }
 
     Column(Modifier.fillMaxSize()) {
-        PageHeader("Quick alerts", onBack = onBack)
+        PageHeader("快捷提醒", onBack = onBack)
         LazyColumn(
             Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(0.dp)
@@ -2492,7 +2492,7 @@ fun CapsulePage(refresh: Int, onBack: () -> Unit, onBluetooth: () -> Unit) {
                     // deleted from the old Settings page).
                     Column(Modifier.padding(vertical = 12.dp)) {
                         Text(
-                            "Hide after", fontSize = 16.sp,
+                            "隐藏延迟", fontSize = 16.sp,
                             fontWeight = FontWeight.Medium, color = SettingsText
                         )
                         Spacer(Modifier.height(10.dp))
@@ -2504,7 +2504,7 @@ fun CapsulePage(refresh: Int, onBack: () -> Unit, onBluetooth: () -> Unit) {
                     // Paused media never auto-hides (locked rule):
                     // no shrink/hide timer setting exists anymore.
                     SettingsRow(
-                        "All quick alerts", null,
+                        "所有快捷提醒", null,
                         trailing = {
                             BlueSwitch(allOn) { enabled ->
                                 CAPSULE_ROWS.forEach { row ->
@@ -2548,7 +2548,7 @@ fun CapsulePage(refresh: Int, onBack: () -> Unit, onBluetooth: () -> Unit) {
                                 .background(SettingsTrack)
                                 .semantics {
                                     role = Role.Button
-                                    contentDescription = "Bluetooth devices"
+                                    contentDescription = "蓝牙设备"
                                 }
                                 .clickable(
                                     interactionSource = remember {
@@ -2607,15 +2607,15 @@ fun CalibrationPage(onBack: () -> Unit, navigate: (Page) -> Unit) {
     val orientation = context.resources.configuration.orientation
     val currentProfile = if (orientation ==
         android.content.res.Configuration.ORIENTATION_LANDSCAPE
-    ) "Landscape" else "Portrait"
+    ) "横屏" else "竖屏"
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
-        PageHeader("Island position", onBack = onBack)
+        PageHeader("灵动岛位置", onBack = onBack)
         SettingsCard {
             listOf(
-                Triple("Portrait", "portrait", Page.PROFILE_PORTRAIT),
-                Triple("Landscape", "landscape", Page.PROFILE_LANDSCAPE),
-                Triple("Unfolded Portrait", "unfolded_portrait", Page.PROFILE_UNFOLDED_PORTRAIT),
-                Triple("Unfolded Landscape", "unfolded_landscape", Page.PROFILE_UNFOLDED_LANDSCAPE)
+                Triple("竖屏", "portrait", Page.PROFILE_PORTRAIT),
+                Triple("横屏", "landscape", Page.PROFILE_LANDSCAPE),
+                Triple("展开竖屏", "unfolded_portrait", Page.PROFILE_UNFOLDED_PORTRAIT),
+                Triple("展开横屏", "unfolded_landscape", Page.PROFILE_UNFOLDED_LANDSCAPE)
             ).forEach { (label, _, page) ->
                 SettingsRow(
                     label, null,
@@ -2623,7 +2623,7 @@ fun CalibrationPage(onBack: () -> Unit, navigate: (Page) -> Unit) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (label == currentProfile) {
                                 Text(
-                                    "Current", color = SettingsMuted,
+                                    "当前", color = SettingsMuted,
                                     fontSize = 13.5.sp
                                 )
                                 Spacer(Modifier.width(6.dp))
@@ -2657,7 +2657,7 @@ fun ProfileCalibrationPage(profile: String, label: String, onBack: () -> Unit) {
         PageHeader(label, onBack = onBack)
         SettingsCard {
             SettingsRow(
-                "Show island", null,
+                "显示灵动岛", null,
                 trailing = {
                     BlueSwitch(calib.enabled) {
                         calib = calib.copy(enabled = it); preview()
@@ -2669,7 +2669,7 @@ fun ProfileCalibrationPage(profile: String, label: String, onBack: () -> Unit) {
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(50))
                         .background(SettingsTrack).padding(4.dp)
                 ) {
-                    listOf("left" to "Left", "centre" to "Centre", "right" to "Right")
+                    listOf("left" to "左侧", "centre" to "居中", "right" to "右侧")
                         .forEach { (value, text) ->
                             Box(
                                 Modifier.weight(1f).clip(RoundedCornerShape(50))
@@ -2698,23 +2698,23 @@ fun ProfileCalibrationPage(profile: String, label: String, onBack: () -> Unit) {
                 }
             }
             CalibrationSlider(
-                "Move left–right", calib.horizontal, -60f, 60f
+                "左右移动", calib.horizontal, -60f, 60f
             ) { calib = calib.copy(horizontal = it); preview() }
             CalibrationSlider(
-                "Move up–down", calib.vertical, -30f, 30f
+                "上下移动", calib.vertical, -30f, 30f
             ) { calib = calib.copy(vertical = it); preview() }
             // Clamped so content still fits the uniform pill.
             CalibrationSlider(
-                "Width", calib.width.coerceIn(-16f, 16f), -16f, 16f
+                "宽度", calib.width.coerceIn(-16f, 16f), -16f, 16f
             ) { calib = calib.copy(width = it); preview() }
             CalibrationSlider(
-                "Height", calib.height.coerceIn(-6f, 16f), -6f, 16f
+                "高度", calib.height.coerceIn(-6f, 16f), -6f, 16f
             ) { calib = calib.copy(height = it); preview() }
             SettingsRow(
-                "Big card", null,
+                "大卡片", null,
                 trailing = {
                     Text(
-                        if (calib.expandedBelowStatus) "Below camera" else "Over camera",
+                        if (calib.expandedBelowStatus) "显示在摄像头下方" else "显示在摄像头上方",
                         color = SettingsAccentText, fontWeight = FontWeight.Bold,
                         fontSize = 13.5.sp
                     )
@@ -2742,7 +2742,7 @@ fun ProfileCalibrationPage(profile: String, label: String, onBack: () -> Unit) {
                     },
                 contentAlignment = Alignment.Center
             ) {
-                Text("Reset", color = SettingsText, fontWeight = FontWeight.Bold)
+                Text("重置", color = SettingsText, fontWeight = FontWeight.Bold)
             }
             Box(
                 Modifier.weight(1f).height(46.dp).clip(RoundedCornerShape(50))
@@ -2758,7 +2758,7 @@ fun ProfileCalibrationPage(profile: String, label: String, onBack: () -> Unit) {
                     },
                 contentAlignment = Alignment.Center
             ) {
-                Text("Save", color = Color.White, fontWeight = FontWeight.Bold)
+                Text("保存", color = Color.White, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -2808,10 +2808,10 @@ fun BluetoothPage(refresh: Int, onBack: () -> Unit) {
         mutableStateOf(Prefs.hideBtNames)
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
-        PageHeader("Bluetooth devices", onBack = onBack)
+        PageHeader("蓝牙设备", onBack = onBack)
         SettingsCard {
             SettingsRow(
-                "Hide device names", null,
+                "隐藏设备名称", null,
                 trailing = {
                     BlueSwitch(hideNames) {
                         hideNames = it
@@ -2824,7 +2824,7 @@ fun BluetoothPage(refresh: Int, onBack: () -> Unit) {
         SettingsCard {
             when {
                 !hasPermission -> SettingsRow(
-                    "Allow Nearby devices in Android Settings", null,
+                    "请在 Android 设置中允许“附近的设备”权限", null,
                     trailing = { StatusChip(false) }
                 ) {
                     context.startActivity(
@@ -2835,7 +2835,7 @@ fun BluetoothPage(refresh: Int, onBack: () -> Unit) {
                     )
                 }
                 devices.isEmpty() -> Text(
-                    "No paired devices",
+                    "没有已配对的设备",
                     color = SettingsMuted, fontSize = 14.sp,
                     modifier = Modifier.padding(vertical = 14.dp)
                 )
@@ -2854,7 +2854,7 @@ fun BluetoothPage(refresh: Int, onBack: () -> Unit) {
                                     override?.name?.lowercase()
                                         ?.replaceFirstChar {
                                             it.uppercase()
-                                        } ?: "Auto",
+                                        } ?: "自动",
                                     color = SettingsAccentText,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 12.5.sp,
@@ -2862,7 +2862,7 @@ fun BluetoothPage(refresh: Int, onBack: () -> Unit) {
                                         .semantics {
                                             role = Role.Button
                                             contentDescription =
-                                                "Device type"
+                                                "设备类型"
                                         }
                                         .clickable(
                                             interactionSource = remember {
@@ -2916,14 +2916,14 @@ fun ProgressAppsPage(refresh: Int, onBack: () -> Unit) {
         PageHeader("Download progress apps", onBack = onBack)
         SettingsCard {
             SettingsRow(
-                "Only chosen apps", null,
+                "仅所选应用", null,
                 trailing = { RadioDot(selectedOnly) }
             ) {
                 selectedOnly = true
                 Prefs.progressSelectedOnly = true
             }
             SettingsRow(
-                "All apps except chosen", null,
+                "除所选应用外的所有应用", null,
                 trailing = { RadioDot(!selectedOnly) }
             ) {
                 selectedOnly = false
@@ -2995,7 +2995,7 @@ fun AppPickerPage(
         PageHeader(title, onBack = onBack)
         if (!singleSelect) {
             Text(
-                if (allSelected) "All apps" else "${selected.size} chosen",
+                if (allSelected) "所有应用" else "${selected.size} chosen",
                 color = SettingsMuted, fontSize = 13.sp,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
             )
@@ -3029,7 +3029,7 @@ fun AppList(
     val effectiveSelected = if (allSelected) allPkgs.toSet() else selected
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(10.dp))
-        SettingsSearchField(query, "Search apps") { query = it }
+        SettingsSearchField(query, "搜索应用") { query = it }
         Spacer(Modifier.height(10.dp))
         if (onToggleAll != null && apps.isNotEmpty()) {
             val allOn = allSelected || allPkgs.all { it in selected }
@@ -3047,7 +3047,7 @@ fun AppList(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    "All apps", fontWeight = FontWeight.Medium, fontSize = 16.sp,
+                    "所有应用", fontWeight = FontWeight.Medium, fontSize = 16.sp,
                     color = SettingsText, modifier = Modifier.weight(1f)
                 )
                 BlueSwitch(allOn) {
@@ -3059,7 +3059,7 @@ fun AppList(
         }
         if (apps.isEmpty()) {
             Text(
-                "Loading…", color = SettingsMuted,
+                "正在加载…", color = SettingsMuted,
                 modifier = Modifier.padding(8.dp)
             )
         }
@@ -3068,7 +3068,7 @@ fun AppList(
         }
         if (apps.isNotEmpty() && filtered.isEmpty()) {
             Text(
-                "No apps found", color = SettingsMuted,
+                "未找到应用", color = SettingsMuted,
                 modifier = Modifier.padding(8.dp)
             )
         }
